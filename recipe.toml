@@ -1,0 +1,59 @@
+# Pinned model, engine, and runtime defaults for Ling-3.3-flash FITQ 2.0 2.5 bpw (fq2p5) + Official DSpark on 2x NVIDIA DGX Spark.
+
+[model]
+repo = "BobClawblaw/Ling-3.3-flash-FITQ2-2.5bpw"
+revision = "82d36bfa6711343debc5cc8e326954f05d8c3560"
+base_model = "inclusionAI/Ling-3.3-flash"
+base_revision = "dc830a57e4d00d675978946b7a48f33115a6af6c"
+drafter_repo = "inclusionAI/Ling-3.3-flash-dspark"
+drafter_revision = "5f452e1905d30e78829b2fb0b3bdd9ad461c80db"
+drafter_config_revision = "209b980dcb8f"
+format = "fitq2"
+bits = 2.5
+size_gib = 178.01
+backbone_format = "verbatim official FP8 E4M3 block-128 (dense L0..L3, KDA/MLA/CSA attention, shared experts) + lossless BF16 embeddings, lm_head, and Qwen3-MoE-ViT vision tower"
+license = "MIT"
+
+[engine]
+repo = "https://github.com/cantkow/TensorFold.git"
+branch = "pr/ling33-cuda-dspark-quant"
+commit = "cc3cdedf82"
+measured_commit = "b73f0d4996"
+pr = "https://github.com/ashhart/TensorFold/pull/12050"
+stacked_on = "https://github.com/ashhart/TensorFold/pull/11920"
+minimum_zig_version = "0.17.0"
+build_cmd = "zig build native -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=121 -Doptimize=ReleaseFast"
+binary = "tensorfold-native"
+backend = "CUDA SM12.1 (GB10)"
+
+[cluster]
+hardware = "2x NVIDIA DGX Spark (GB10 SM12.1, 128 GB unified each), TP=2 over dual-rail 200 GbE RoCE RDMA"
+ranks = 2
+tp = 2
+model_residency_gib = 101.33
+rank0_free_ram_gib = 10.0
+rank1_free_ram_gib = 13
+load_time_s = 246.4
+roce_hcas = "rocep1s0f1,roceP2p1s0f1"
+host = "0.0.0.0"
+port = 8888
+
+[serve]
+context = 262144
+parallel = 1
+drafts = true
+vision = true
+thinking = true
+structured = true
+tools = true
+
+[links]
+dossier = "https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dspark-2x-dgx-spark-roce/20261226-115909-logic/"
+target = "https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dspark-2x-dgx-spark-roce/"
+logic = "https://recipes.c21r.com/logic/ling-33-flash-fitq2-2p5bpw-dspark-2x-dgx-spark-roce/"
+huggingface = "https://huggingface.co/BobClawblaw/Ling-3.3-flash-FITQ2-2.5bpw"
+github = "https://github.com/cantkow/ling-33-flash-fitq2-2p5bpw-2x-dgx-sparks"
+sibling_m5_ultra = "https://github.com/cantkow/ling-33-flash-fitq2-2p5bpw-m5-ultra"
+sibling_other_quant = "https://github.com/cantkow/ling-33-flash-exl3-2p5bpw-2x-dgx-sparks"
+official_lossless_report = "https://recipes.c21r.com/target/ling-33-flash-fp8-2x-m5-ultra-rdma/"
+official_lossless_dspark_report = "https://recipes.c21r.com/target/ling-33-flash-fp8-dspark-2x-m5-ultra-rdma/"
