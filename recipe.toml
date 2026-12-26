@@ -17,7 +17,7 @@ license = "MIT"
 [engine]
 repo = "https://github.com/cantkow/TensorFold.git"
 branch = "pr/ling33-cuda-dspark-quant"
-commit = "cc3cdedf82"
+commit = "c46be54ed9"
 measured_commit = "b73f0d4996"
 pr = "https://github.com/ashhart/TensorFold/pull/12050"
 stacked_on = "https://github.com/ashhart/TensorFold/pull/11920"
