@@ -146,9 +146,26 @@ Live interactive results (side-by-side Before/After replies and full Chain of Th
 | structured | 18/18 obey, drafted == plain 12/12; a bad regex -> 400 |
 | tools | 5/5 tool cases right |
 
+## WebGL2 GPU Demos, Torchlight Depths & 3D Voxel Suites
+
+All five core WebGL2 GPU shaders (`demo-suite`), the self-playing 3D isometric game (`torchlight-depths`), and all three 3D voxel scenes (`voxel`, `voxel-coral`, `voxel-demo94`) were measured in both Thinking Off (`direct`) and Thinking On (`thinking`) modes and published to [`recipes.c21r.com`](https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dspark-2x-dgx-spark-roce/).
+
+| Suite / Scene | Run | First-Shot Pass | Rendered | Notes & Live Link |
+|---|---|---:|---:|---|
+| `black-hole-lensing` | [`20261226-135712-demo-suite`](https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dspark-2x-dgx-spark-roce/20261226-135712-demo-suite/) | 0/2 | **1/2** | Thinking rendered on repair 2/2 (32.8 tok/s), [Live Demo](https://recipes.c21r.com/demos/ling-33-flash-fitq2-2p5bpw-dspark-2x-dgx-spark-roce/black-hole-lensing.thinking.scene.html) |
+| `fractal-golden-cathedral` | `20261226-135712-demo-suite` | 0/2 | **1/2** | Thinking rendered (50.3 tok/s), [Live Demo](https://recipes.c21r.com/demos/ling-33-flash-fitq2-2p5bpw-dspark-2x-dgx-spark-roce/fractal-golden-cathedral.thinking.scene.html) |
+| `gpu-curl-particles` | `20261226-135712-demo-suite` | 0/2 | **1/2** | Direct rendered (73.7 tok/s), [Live Demo](https://recipes.c21r.com/demos/ling-33-flash-fitq2-2p5bpw-dspark-2x-dgx-spark-roce/gpu-curl-particles.direct.scene.html) |
+| `chrome-glass-kinetics` | `20261226-135712-demo-suite` | 0/2 | **2/2** | Both modes rendered (48.6 tok/s avg), [Live Demo](https://recipes.c21r.com/demos/ling-33-flash-fitq2-2p5bpw-dspark-2x-dgx-spark-roce/chrome-glass-kinetics.thinking.scene.html) |
+| `navier-stokes-cymatics` | `20261226-135712-demo-suite` | 0/2 | 0/2 | 34.5 tok/s avg (JS/harness error) |
+| `torchlight-depths` | [`20261226-193050-torchlight-depths`](https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dspark-2x-dgx-spark-roce/20261226-193050-torchlight-depths/) | 0/2 | **2/2** | Thinking 60.3 FPS (dist 46.39), Direct 53.2 FPS (dist 21.25), [Play Live](https://recipes.c21r.com/demos/ling-33-flash-fitq2-2p5bpw-dspark-2x-dgx-spark-roce/torchlight-depths.thinking.scene.html) |
+| `terraced-aqueduct-glasshouse` | [`20261226-212417-voxel`](https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dspark-2x-dgx-spark-roce/20261226-212417-voxel/) | 0/2 | **2/2** | Both modes `zfight=0px`, direct `dup=0` (31.3 tok/s avg), [3D Scene](https://recipes.c21r.com/voxel/ling-33-flash-fitq2-2p5bpw-dspark-2x-dgx-spark-roce/terraced-aqueduct-glasshouse.thinking.scene.html) |
+| `sunken-coral-metro` | [`20261226-220126-voxel-coral`](https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dspark-2x-dgx-spark-roce/20261226-220126-voxel-coral/) | 0/2 | **1/2** | Thinking rendered (30.1 tok/s), [3D Scene](https://recipes.c21r.com/voxel/ling-33-flash-fitq2-2p5bpw-dspark-2x-dgx-spark-roce/sunken-coral-metro.thinking.scene.html) |
+| `second-voxelity-94` | [`20261226-235215-voxel-demo94`](https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dspark-2x-dgx-spark-roce/20261226-235215-voxel-demo94/) | 0/2 | 0/2 | 27.6 tok/s avg (GLSL compile error) |
+
 ## Related Links
 
 - **Live Target Dossier:** https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dspark-2x-dgx-spark-roce/
+- **Ling-3.3-flash Family Hub & Live Demos:** https://recipes.c21r.com/models/ling-3-3-flash/ | [WebGL2 Demos](https://recipes.c21r.com/modalities/demos/) | [3D Voxels](https://recipes.c21r.com/modalities/voxel/) | [3D Games](https://recipes.c21r.com/modalities/games/)
 - **Universal Weights (Hugging Face):** https://huggingface.co/BobClawblaw/Ling-3.3-flash-FITQ2-2.5bpw
 - **Single-Node Apple M5 Ultra 512 GB Recipe:** https://github.com/cantkow/ling-33-flash-fitq2-2p5bpw-m5-ultra
 - **2x DGX Spark EXL3 2.5 bpw (`mul1`) Recipe:** https://github.com/cantkow/ling-33-flash-exl3-2p5bpw-2x-dgx-sparks
