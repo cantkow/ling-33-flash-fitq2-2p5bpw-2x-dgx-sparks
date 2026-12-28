@@ -22,6 +22,7 @@ ROCE_HCAS="${ROCE_HCAS:-rocep1s0f1,roceP2p1s0f1}"
 
 CONTEXT="${CONTEXT:-262144}"
 PARALLEL="${PARALLEL:-1}"
+PROMPT_CACHE_GIB="${PROMPT_CACHE_GIB:-0}"
 VISION="${VISION:-1}"
 HEALTH_TIMEOUT="${HEALTH_TIMEOUT:-600}"
 
@@ -43,7 +44,7 @@ ensure_secret() {
 
 build_env() {
   local rank="$1"
-  local env_str="NCCL_SOCKET_IFNAME=${NCCL_IFACE} NCCL_IB_HCA=${ROCE_HCAS} TF_ROCE_HCA=${ROCE_HCAS} NCCL_COMM_ID=${MASTER_IP}:${MASTER_PORT} TF_LING_WORLD=2 TF_LING_RANK=${rank} TF_RANK_SECRET_FILE=${RANK_SECRET_FILE} CUDA_MODULE_LOADING=LAZY"
+  local env_str="NCCL_SOCKET_IFNAME=${NCCL_IFACE} NCCL_IB_HCA=${ROCE_HCAS} TF_ROCE=1 TF_ROCE_HCA=${ROCE_HCAS} NCCL_COMM_ID=${MASTER_IP}:${MASTER_PORT} TF_LING_WORLD=2 TF_LING_RANK=${rank} TF_RANK_SECRET_FILE=${RANK_SECRET_FILE} CUDA_MODULE_LOADING=LAZY"
   if [ -n "${TENSORFOLD_API_KEY:-}" ]; then
     env_str="TENSORFOLD_API_KEY=${TENSORFOLD_API_KEY} ${env_str}"
   fi
@@ -55,7 +56,7 @@ build_env() {
 
 build_args() {
   local host_bind="$1"
-  local args="serve ${MODEL} --name ${NAME} --drafter ${DRAFTER} --rank-secret ${RANK_SECRET_FILE} --context ${CONTEXT} --parallel ${PARALLEL} --host ${host_bind} --port ${PORT} --no-update-check"
+  local args="serve ${MODEL} --name ${NAME} --drafter ${DRAFTER} --rank-secret ${RANK_SECRET_FILE} --context ${CONTEXT} --parallel ${PARALLEL} --prompt-cache-gib ${PROMPT_CACHE_GIB} --host ${host_bind} --port ${PORT} --no-update-check"
   if [ "$VISION" = "1" ]; then
     args="${args} --vision"
   fi

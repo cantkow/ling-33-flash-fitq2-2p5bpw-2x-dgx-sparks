@@ -1,4 +1,4 @@
-# Pinned model, engine, and runtime defaults for Ling-3.3-flash FITQ 2.0 2.5 bpw (fq2p5) + Official DSpark on 2x NVIDIA DGX Spark.
+# Pinned model, engine, and runtime defaults for Ling-3.3-flash FITQ 2.0 2.5 bpw (fq2p5) + Official DSpark on 2x and 4x NVIDIA DGX Spark.
 
 [model]
 repo = "BobClawblaw/Ling-3.3-flash-FITQ2-2.5bpw"
@@ -16,9 +16,9 @@ license = "MIT"
 
 [engine]
 repo = "https://github.com/cantkow/TensorFold.git"
-branch = "pr/ling33-cuda-dspark-quant"
-commit = "f4116db4ef"
-measured_commit = "b73f0d4996"
+branch = "feat/ling33-cuda-4xspark-perf"
+commit = "a461b5467a"
+measured_commit = "a461b5467a"
 pr = "https://github.com/ashhart/TensorFold/pull/12050"
 stacked_on = "https://github.com/ashhart/TensorFold/pull/11920"
 minimum_zig_version = "0.17.0"
@@ -27,13 +27,28 @@ binary = "tensorfold-native"
 backend = "CUDA SM12.1 (GB10)"
 
 [cluster]
-hardware = "2x NVIDIA DGX Spark (GB10 SM12.1, 128 GB unified each), TP=2 over dual-rail 200 GbE RoCE RDMA"
+hardware = "2x NVIDIA DGX Spark (GB10 SM12.1, 128 GB unified each), TP=2/EP=2 over dual-rail 200 GbE RoCE RDMA"
 ranks = 2
 tp = 2
-model_residency_gib = 101.33
-rank0_free_ram_gib = 10.0
-rank1_free_ram_gib = 13
-load_time_s = 246.4
+ep = 2
+model_residency_gib = 101.36
+rank0_free_ram_gib = 10
+rank1_free_ram_gib = 11
+load_time_s = 304.3
+prompt_cache_gib = 0
+roce_hcas = "rocep1s0f1,roceP2p1s0f1"
+host = "0.0.0.0"
+port = 8888
+
+[cluster_4x]
+hardware = "4x NVIDIA DGX Spark (GB10 SM12.1, 128 GB unified each), TP=4/EP=4 over dual-rail 200 GbE RoCE RDMA"
+ranks = 4
+tp = 4
+ep = 4
+model_residency_gib = 54.85
+free_ram_per_rank_gib = "51-55"
+load_time_s = 167.8
+prompt_cache_gib = 16
 roce_hcas = "rocep1s0f1,roceP2p1s0f1"
 host = "0.0.0.0"
 port = 8888
@@ -48,9 +63,12 @@ structured = true
 tools = true
 
 [links]
-dossier = "https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dspark-2x-dgx-spark-roce/20261226-115909-logic/"
+dossier = "https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dspark-2x-dgx-spark-roce/20261228-030120-logic/"
 target = "https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dspark-2x-dgx-spark-roce/"
 logic = "https://recipes.c21r.com/logic/ling-33-flash-fitq2-2p5bpw-dspark-2x-dgx-spark-roce/"
+dossier_4x = "https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dspark-4x-dgx-spark-roce/20261228-023354-logic/"
+target_4x = "https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dspark-4x-dgx-spark-roce/"
+logic_4x = "https://recipes.c21r.com/logic/ling-33-flash-fitq2-2p5bpw-dspark-4x-dgx-spark-roce/"
 huggingface = "https://huggingface.co/BobClawblaw/Ling-3.3-flash-FITQ2-2.5bpw"
 github = "https://github.com/cantkow/ling-33-flash-fitq2-2p5bpw-2x-dgx-sparks"
 sibling_m5_ultra = "https://github.com/cantkow/ling-33-flash-fitq2-2p5bpw-m5-ultra"
