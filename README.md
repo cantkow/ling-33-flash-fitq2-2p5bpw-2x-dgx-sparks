@@ -1,6 +1,6 @@
 # Ling-3.3-flash (FITQ 2.0 2.5 bpw (`fq2p5`) + Official DSpark, 256K Context + Vision) on 2x and 4x NVIDIA DGX Spark
 
-**[4x Spark Live Dossier (`20261228-023354-logic`)](https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dspark-4x-dgx-spark-roce/20261228-023354-logic/)** | **[2x Spark Live Dossier (`20261228-030120-logic`)](https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dspark-2x-dgx-spark-roce/20261228-030120-logic/)** | **[Hugging Face Weights (`178.01 GiB`)](https://huggingface.co/BobClawblaw/Ling-3.3-flash-FITQ2-2.5bpw)** | **[TensorFold CUDA PR #12050](https://github.com/ashhart/TensorFold/pull/12050)** | **[Official Lossless Baseline](https://recipes.c21r.com/target/ling-33-flash-fp8-dspark-2x-m5-ultra-rdma/)**
+**[2x Spark Dense4 Live Dossier (`20261230-152246-logic`)](https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dense4bpw-dspark-2x-dgx-spark-roce/20261230-152246-logic/)** | **[4x Spark Live Dossier (`20261228-023354-logic`)](https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dspark-4x-dgx-spark-roce/20261228-023354-logic/)** | **[2x Spark FP8-Backbone Dossier (`20261228-030120-logic`)](https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dspark-2x-dgx-spark-roce/20261228-030120-logic/)** | **[HF Dense4 Weights (`171.82 GiB`)](https://huggingface.co/BobClawblaw/Ling-3.3-flash-FITQ2-2.5bpw-dense4bpw)** | **[HF FP8-Backbone Weights (`178.01 GiB`)](https://huggingface.co/BobClawblaw/Ling-3.3-flash-FITQ2-2.5bpw)** | **[Official Lossless Baseline](https://recipes.c21r.com/target/ling-33-flash-fp8-dspark-2x-m5-ultra-rdma/)**
 
 Run the **550B-parameter (`inclusionAI/Ling-3.3-flash`, hybrid KDA + MLA + BailingCSAIndexer + 512-expert MoE + Qwen3-MoE-ViT vision)** model paired with the official **BF16 DSpark drafter** (`inclusionAI/Ling-3.3-flash-dspark`, 3-layer MLA SWA-2048 + 128E top-4 MoE + rank-256 Markov head, `block_size=5`) across **2x or 4x NVIDIA DGX Spark (GB10 SM12.1, 128 GB unified per node)** over **dual-rail 200 GbE ConnectX-7 RoCE RDMA** using **TensorFold native CUDA** ([`feat/ling33-cuda-4xspark-perf`](https://github.com/cantkow/TensorFold/tree/feat/ling33-cuda-4xspark-perf) @ `a461b5467a`, built on [PR #12050](https://github.com/ashhart/TensorFold/pull/12050)).
 
@@ -30,9 +30,36 @@ Notes on `a461b5467a`: Tensor Core FITQ2 MMA prefill (`fitq2_mma`), Tensor Core 
 | [FITQ 2.0 2.5 bpw + DSpark (4x)](https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dspark-4x-dgx-spark-roce/) | 4x DGX Spark 128 GB | 256K | **50.4 tok/s (`2.28x`)** | **22.1 tok/s** | 787 / 779 / 762 tok/s | **34.3s** | 10/10 / 10/10 | 51/57 | 49/50 | 6/6 | 18/18 / 5/5 |
 | [EXL3 2.5 bpw + DSpark (4x)](https://recipes.c21r.com/target/ling-33-flash-exl3-2p5bpw-dspark-4x-dgx-spark-roce/) | 4x DGX Spark 128 GB | 256K | 46.4 tok/s (`2.39x`) | 19.4 tok/s | 732 / **852 / 856 tok/s** | 36.4s | 9/10 / 10/10 | 49/57 | 49/50 | 6/6 | 18/18 / 5/5 |
 | [FITQ 2.0 2.5 bpw + DSpark (2x)](https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dspark-2x-dgx-spark-roce/) | 2x DGX Spark 128 GB | 256K | 35.8 tok/s (`2.27x`) | 15.8 tok/s | 599 / 481 / 386 tok/s | 259.8s | 10/10 / 10/10 | 50/57 | **50/50** | 6/6 | 18/18 / 5/5 |
+| [EXL3 2.5 bpw + 4 bpw Dense + DSpark (2x)](https://recipes.c21r.com/target/ling-33-flash-exl3-2p5bpw-dense4bpw-dspark-2x-dgx-spark-roce/20261230-160927-logic/) | 2x DGX Spark 128 GB | 256K | **37.6 tok/s (`1.99x`)** | **18.9 tok/s** | 535 / 454 / 420 tok/s | 283.5s | 10/10 / 10/10 | 51/57 | 49/50 | 6/6 | 18/18 / 5/5 |
+| [FITQ 2.0 2.5 bpw + 4 bpw Dense + DSpark (2x)](https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dense4bpw-dspark-2x-dgx-spark-roce/20261230-152246-logic/) | 2x DGX Spark 128 GB | 256K | 31.5 tok/s (`1.71x`) | 18.4 tok/s | 523 / 483 / 457 tok/s | 321.2s | 9/10 / 10/10 | 51/57 | 48/50 | 6/6 | 18/18 / 5/5 |
 | [EXL3 2.5 bpw + DSpark (2x)](https://recipes.c21r.com/target/ling-33-flash-exl3-2p5bpw-dspark-2x-dgx-spark-roce/) | 2x DGX Spark 128 GB | 256K | 29.8 tok/s (`2.10x`) | 14.2 tok/s | 545 / 470 / 446 tok/s | 276.6s | 10/10 / 10/10 | **52/57** | 48/50 | 6/6 | 18/18 / 5/5 |
+| [EXL3 2.5 bpw + 4 bpw Dense + DSpark](https://recipes.c21r.com/target/ling-33-flash-exl3-2p5bpw-dense4bpw-dspark-m5-ultra-512/20261230-133516-logic/) | 1x M5 Ultra 512 GB | 1M | **53.2 tok/s (`2.30x`)** | **23.1 tok/s** | **1,020 / 1,054 / 1,019 tok/s** | **29.9s** | 10/10 / 10/10 | 50/57 | 49/50 | 6/6 | 18/18 / 5/5 |
+| [FITQ 2.0 2.5 bpw + 4 bpw Dense + DSpark](https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dense4bpw-dspark-m5-ultra-512/20261230-135047-logic/) | 1x M5 Ultra 512 GB | 1M | 45.1 tok/s (`2.22x`) | 20.3 tok/s | 671 / 681 / 667 tok/s | 41.4s | 10/10 / 10/10 | 50/57 | **50/50** | 6/6 | 18/18 / 5/5 |
 | [EXL3 2.5 bpw + DSpark](https://github.com/cantkow/ling-33-flash-exl3-2p5bpw-m5-ultra) | 1x M5 Ultra 512 GB | 1M | 47.0 tok/s (`3.09x`) | 15.2 tok/s | 998 / 1,015 / 975 tok/s | 31.7s | 9/10 / 10/10 | 50/57 | 48/50 | 6/6 | 18/18 / 5/5 |
 | [FITQ 2.0 2.5 bpw + DSpark](https://github.com/cantkow/ling-33-flash-fitq2-2p5bpw-m5-ultra) | 1x M5 Ultra 512 GB | 1M | 48.6 tok/s (`3.47x`) | 14.0 tok/s | 740 / 743 / 722 tok/s | 37.3s | 10/10 / 10/10 | 50/57 | 49/50 | 6/6 | 18/18 / 5/5 |
+
+## Dense 4.0 bpw Backbone Variant on 2x DGX Spark (`20261230-152246-logic`)
+
+Quantizing `579` dense/attention/shared projections to FITQ 2.0 4.0 bpw (`fq4`, `rot_in=128, rot_out=128`) plus `42` `plain8` projections (`kv_a`, `b_proj`) drops 2x DGX Spark residency from `101.36` to **`97.87 GiB` per rank** (`294.9s` load) and lifts 2x Spark plain decode from `15.8` to **`18.4 tok/s` (+16.5%)** and 32K cold prefill from `386.1` to **`456.5 tok/s` (+18.2%, `523.3 / 483.3 / 456.5 tok/s`)**, with **`31.5 tok/s`** speculative decode (`1.71x`, `36.7` struct, `34.5` code, `29.6` list, `25.2` prose, `4/4` EXACT, `3.28 tok/rnd`, `57%` accept, `104.2 ms/rnd`), `9/10` logic off (`30.9 tok/s`, missed `adversarial-pigeonhole`) / **`10/10` on (`26.5 tok/s`, `0` leaks)**, **`51/57` MMLU (`23.3 tok/s`)**, `48/50` GSM8K (`26.1 tok/s`), `321.2s` Hermes agentic (`274.9 tok/s` T1), **`6/6` vision (`27.3 tok/s`)**, `18/18` structured (`12/12` parity), and `5/5` tools.
+
+- **Live Dossier & Logic Gate:** [`20261230-152246-logic`](https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dense4bpw-dspark-2x-dgx-spark-roce/20261230-152246-logic/) | [10-Question Logic Gate](https://recipes.c21r.com/logic/ling-33-flash-fitq2-2p5bpw-dense4bpw-dspark-2x-dgx-spark-roce/)
+- **Pinned Weights:** [`BobClawblaw/Ling-3.3-flash-FITQ2-2.5bpw-dense4bpw`](https://huggingface.co/BobClawblaw/Ling-3.3-flash-FITQ2-2.5bpw-dense4bpw) @ `de9b009509b873cd9b6adf829a2f2c4d599c4897` (`171.82 GiB`)
+- **Engine Branch:** [`cantkow/TensorFold`](https://github.com/cantkow/TensorFold/tree/feat/ling33-dense4-cuda) `feat/ling33-dense4-cuda` (`f829d19029`, 128-aligned FITQ2 dense TP slicing, coalesced `fq4` decoder, 6-row verify tile, Tensor Core BF16 MMA prefill)
+
+```bash
+hf download BobClawblaw/Ling-3.3-flash-FITQ2-2.5bpw-dense4bpw \
+  --revision de9b009509b873cd9b6adf829a2f2c4d599c4897 \
+  --local-dir ~/models/Ling-3.3-flash-FITQ2-2.5bpw-dense4bpw
+
+git clone --branch feat/ling33-dense4-cuda --single-branch \
+  https://github.com/cantkow/TensorFold.git ~/TensorFold
+cd ~/TensorFold && git checkout f829d19029
+zig build native -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=121 -Doptimize=ReleaseFast
+
+MODEL="$HOME/models/Ling-3.3-flash-FITQ2-2.5bpw-dense4bpw" \
+NAME="Ling-3.3-flash-FITQ2-2.5bpw-dense4bpw" \
+TENSORFOLD_API_KEY="apikey" ./serve_2xspark.sh up 8888
+```
 
 ## Quantization and Architecture Notes
 
@@ -208,10 +235,12 @@ All five core WebGL2 GPU shaders (`demo-suite`), the self-playing 3D isometric g
 
 ## Related Links
 
+- **Live 2x Spark Dense4 Target Dossier:** https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dense4bpw-dspark-2x-dgx-spark-roce/
 - **Live 4x Spark Target Dossier:** https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dspark-4x-dgx-spark-roce/
-- **Live 2x Spark Target Dossier:** https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dspark-2x-dgx-spark-roce/
+- **Live 2x Spark Target Dossier (FP8 Backbone):** https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dspark-2x-dgx-spark-roce/
 - **Ling-3.3-flash Family Hub & Live Demos:** https://recipes.c21r.com/models/ling-3-3-flash/ | [WebGL2 Demos](https://recipes.c21r.com/modalities/demos/) | [3D Voxels](https://recipes.c21r.com/modalities/voxel/) | [3D Games](https://recipes.c21r.com/modalities/games/)
-- **Universal Weights (Hugging Face):** https://huggingface.co/BobClawblaw/Ling-3.3-flash-FITQ2-2.5bpw
+- **Dense4 Weights (Hugging Face):** https://huggingface.co/BobClawblaw/Ling-3.3-flash-FITQ2-2.5bpw-dense4bpw
+- **Universal FP8-Backbone Weights (Hugging Face):** https://huggingface.co/BobClawblaw/Ling-3.3-flash-FITQ2-2.5bpw
 - **Single-Node Apple M5 Ultra 512 GB Recipe:** https://github.com/cantkow/ling-33-flash-fitq2-2p5bpw-m5-ultra
 - **2x/4x DGX Spark EXL3 2.5 bpw (`mul1`) Recipe:** https://github.com/cantkow/ling-33-flash-exl3-2p5bpw-2x-dgx-sparks
 - **Official Lossless FP8 Reports:** [Plain](https://recipes.c21r.com/target/ling-33-flash-fp8-2x-m5-ultra-rdma/) | [With DSpark](https://recipes.c21r.com/target/ling-33-flash-fp8-dspark-2x-m5-ultra-rdma/)

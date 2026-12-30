@@ -14,6 +14,20 @@ size_gib = 178.01
 backbone_format = "verbatim official FP8 E4M3 block-128 (dense L0..L3, KDA/MLA/CSA attention, shared experts) + lossless BF16 embeddings, lm_head, and Qwen3-MoE-ViT vision tower"
 license = "MIT"
 
+[model_dense4bpw]
+repo = "BobClawblaw/Ling-3.3-flash-FITQ2-2.5bpw-dense4bpw"
+revision = "de9b009509b873cd9b6adf829a2f2c4d599c4897"
+format = "fitq2"
+routed_bits = 2.5
+dense_bits = 4.0
+size_gib = 171.82
+model_residency_gib_2x = 97.87
+load_time_s_2x = 294.9
+backbone_format = "FITQ 2.0 4.0 bpw fq4 (579 dense/attention/shared projections) + 42 plain8 kv_a/b_proj + lossless BF16 router, w_kc/w_vc, BailingCSAIndexer, embeddings, lm_head, and Qwen3-MoE-ViT vision tower"
+engine_branch = "feat/ling33-dense4-cuda"
+engine_commit = "f829d19029"
+measured_commit = "f829d19029"
+
 [engine]
 repo = "https://github.com/cantkow/TensorFold.git"
 branch = "feat/ling33-cuda-4xspark-perf"
@@ -69,7 +83,11 @@ logic = "https://recipes.c21r.com/logic/ling-33-flash-fitq2-2p5bpw-dspark-2x-dgx
 dossier_4x = "https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dspark-4x-dgx-spark-roce/20261228-023354-logic/"
 target_4x = "https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dspark-4x-dgx-spark-roce/"
 logic_4x = "https://recipes.c21r.com/logic/ling-33-flash-fitq2-2p5bpw-dspark-4x-dgx-spark-roce/"
+dossier_2x_dense4bpw = "https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dense4bpw-dspark-2x-dgx-spark-roce/20261230-152246-logic/"
+target_2x_dense4bpw = "https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dense4bpw-dspark-2x-dgx-spark-roce/"
+logic_2x_dense4bpw = "https://recipes.c21r.com/logic/ling-33-flash-fitq2-2p5bpw-dense4bpw-dspark-2x-dgx-spark-roce/"
 huggingface = "https://huggingface.co/BobClawblaw/Ling-3.3-flash-FITQ2-2.5bpw"
+huggingface_dense4bpw = "https://huggingface.co/BobClawblaw/Ling-3.3-flash-FITQ2-2.5bpw-dense4bpw"
 github = "https://github.com/cantkow/ling-33-flash-fitq2-2p5bpw-2x-dgx-sparks"
 sibling_m5_ultra = "https://github.com/cantkow/ling-33-flash-fitq2-2p5bpw-m5-ultra"
 sibling_other_quant = "https://github.com/cantkow/ling-33-flash-exl3-2p5bpw-2x-dgx-sparks"
